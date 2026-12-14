@@ -2,76 +2,76 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Mon OS</title>
+  <title>xStore</title>
+  <style>
+    /* Un peu de style basique pour la grille du store */
+    .grille-store { display: flex; flex-wrap: wrap; gap: 15px; }
+    .carte-app { border: 1px solid #ccc; padding: 15px; border-radius: 8px; text-align: center; width: 120px; }
+    button { margin-top: 10px; cursor: pointer; }
+  </style>
 </head>
 <body>
 
-  <!-- 1. L'ÉCRAN PRINCIPAL (Où les icônes installées apparaîtront) -->
-  <div id="ecran-bureau">
-    <!-- Les icônes installées s'afficheront ici automatiquement -->
+  <!-- L'ÉCRAN DU XSTORE -->
+  <h1>xStore</h1>
+  <div id="xstore-contenu" class="grille-store">
+    Chargement du catalogue...
   </div>
 
-  <!-- 2. LA FENÊTRE DU XSTORE -->
-  <div id="fenetre-xstore">
-    <h2>xStore</h2>
-    <div id="xstore-liste">
-      <!-- Le catalogue GitHub s'affichera ici (vide pour l'instant) -->
-    </div>
-  </div>
-
-  <!-- 3. LE SCRIPT DE LIAISON GITHUB + INSTALLATION -->
+  <!-- LE SCRIPT DE LIAISON GITHUB -->
   <script>
-    // Remplace par ton vrai lien "Raw" de apps.json sur GitHub
+    // Mets ici le lien "Raw" de ton fichier apps.json sur GitHub
     const GITHUB_JSON_URL = "https://githubusercontent.com";
 
-    // A. Récupérer le catalogue depuis GitHub
-    async function chargerCatalogueXStore() {
-      const conteneur = document.getElementById("xstore-liste");
+    async function chargerXStore() {
+      const conteneur = document.getElementById("xstore-contenu");
+      
+      // 1. Récupérer la liste depuis GitHub
       const reponse = await fetch(`${GITHUB_JSON_URL}?t=${Date.now()}`);
-      const applications = await reponse.json();
+      const catalogue = await reponse.json();
 
-      conteneur.innerHTML = applications.length === 0 ? "<p>Aucune application disponible.</p>" : "";
+      // 2. Récupérer la liste des apps déjà installées dans le navigateur
+      const appsInstallees = JSON.parse(localStorage.getItem("xstore_installees")) || [];
 
-      applications.forEach(app => {
+      conteneur.innerHTML = catalogue.length === 0 ? "<p>Le store est vide pour le moment.</p>" : "";
+
+      // 3. Afficher chaque app dans le xStore
+      catalogue.forEach(app => {
+        const estInstallee = appsInstallees.includes(app.id);
         const carte = document.createElement("div");
+        carte.className = "carte-app";
+
+        // Si l'app est déjà installée, on affiche "Ouvrir", sinon "Installer"
+        const boutonAction = estInstallee 
+          ? `<button onclick="ouvrirApp('${app.url}')">Ouvrir</button>`
+          : `<button onclick="installerApp('${app.id}')">Installer</button>`;
+
         carte.innerHTML = `
-          <img src="${app.icone}" width="40">
-          <span>${app.nom}</span>
-          <button onclick='installerApp(${JSON.stringify(app)})'>Installer</button>
+          <img src="${app.icone}" width="50" height="50" alt="${app.nom}">
+          <h4>${app.nom}</h4>
+          ${boutonAction}
         `;
         conteneur.appendChild(carte);
       });
     }
 
-    // B. Sauvegarder l'app installée dans le navigateur
-    function installerApp(app) {
-      let appsInstallees = JSON.parse(localStorage.getItem("os_apps")) || [];
-      if (!appsInstallees.some(item => item.id === app.id)) {
-        appsInstallees.push(app);
-        localStorage.setItem("os_apps", JSON.stringify(appsInstallees));
-        afficherBureau();
+    // Fonction d'installation (sauvegarde dans le navigateur et met à jour le store)
+    function installerApp(appId) {
+      let appsInstallees = JSON.parse(localStorage.getItem("xstore_installees")) || [];
+      if (!appsInstallees.includes(appId)) {
+        appsInstallees.push(appId);
+        localStorage.setItem("xstore_installees", JSON.stringify(appsInstallees));
+        chargerXStore(); // Rafraîchit l'affichage du xStore pour passer le bouton en "Ouvrir"
       }
     }
 
-    // C. Afficher les apps installées sur l'écran
-    function afficherBureau() {
-      const bureau = document.getElementById("ecran-bureau");
-      const appsInstallees = JSON.parse(localStorage.getItem("os_apps")) || [];
-      bureau.innerHTML = "";
-
-      appsInstallees.forEach(app => {
-        const icone = document.createElement("div");
-        icone.innerHTML = `<img src="${app.icone}" width="48"><br><span>${app.nom}</span>`;
-        icone.onclick = () => alert("Ouverture de : " + app.url); // À relier à son système de fenêtres
-        bureau.appendChild(icone);
-      });
+    // Fonction pour lancer l'app/jeu
+    function ouvrirApp(url) {
+      window.location.href = url; // Ouvre le jeu (ou utilise window.open(url) pour un nouvel onglet)
     }
 
-    // Lancement au démarrage de l'OS
-    window.onload = () => {
-      afficherBureau();
-      chargerCatalogueXStore();
-    };
+    // Démarrage automatique
+    chargerXStore();
   </script>
 
 </body>
