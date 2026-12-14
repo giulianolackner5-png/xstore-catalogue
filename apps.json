@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": "github_mon_app",
+    "name": "Mon Super App",
+    "category": "Outils",
+    "custom": "",
+    "description": "Description courte de l'application.",
+    "icon": "https://raw.githubusercontent.com/USER/REPO/main/icon.png",
+    "banner": "https://raw.githubusercontent.com/USER/REPO/main/banner.jpg",
+    "html": "<!DOCTYPE html><html><body><h1>Bonjour</h1></body></html>",
+    "version": 1
+  }
+]
