@@ -1,78 +1,1883 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>xStore</title>
-  <style>
-    /* Un peu de style basique pour la grille du store */
-    .grille-store { display: flex; flex-wrap: wrap; gap: 15px; }
-    .carte-app { border: 1px solid #ccc; padding: 15px; border-radius: 8px; text-align: center; width: 120px; }
-    button { margin-top: 10px; cursor: pointer; }
-  </style>
-</head>
-<body>
-
-  <!-- L'ÉCRAN DU XSTORE -->
-  <h1>xStore</h1>
-  <div id="xstore-contenu" class="grille-store">
-    Chargement du catalogue...
-  </div>
-
-  <!-- LE SCRIPT DE LIAISON GITHUB -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Xstore</title><style>.ci{display:inline-block;width:1.15em;height:1.15em;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;flex:none;vertical-align:-.2em;pointer-events:none}.ci.box{--m:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16z M3.5 8L12 12.5 20.5 8 M12 12.5v8%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272.1%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E')}.ci.search{--m:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M11 4a7 7 0 100 14 7 7 0 000-14z M16.5 16.5L21 21%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272.1%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E')}.ci.home{--m:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M3.500 11L12 4l8.500 7 M6 10v10h12V10 M10 20v-5h4v5%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272.1%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E')}.ci.user{--m:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 11a4 4 0 100-8 4 4 0 000 8z M4.500 21a7.500 7.500 0 0115 0%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272.1%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E')}.ci.plus{--m:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 5v14 M5 12h14%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272.1%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E')}.ci.link{--m:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1 M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272.1%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E')}.ci.device{--m:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M8 2.500h8A1.500 1.500 0 0117.500 4v16a1.500 1.500 0 01-1.500 1.500H8A1.500 1.500 0 016.500 20V4A1.500 1.500 0 018 2.500z M11 18.500h2%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272.1%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E')}.ci.send{--m:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 16V4 M7 9l5-5 5 5 M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272.1%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E')}.ci.exit{--m:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M10 4H5a1 1 0 00-1 1v14a1 1 0 001 1h5 M15 8l4 4-4 4 M19 12H9%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272.1%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E')}</style>
   <script>
-    // Mets ici le lien "Raw" de ton fichier apps.json sur GitHub
-    const GITHUB_JSON_URL = "https://githubusercontent.com";
-
-    async function chargerXStore() {
-      const conteneur = document.getElementById("xstore-contenu");
-      
-      // 1. Récupérer la liste depuis GitHub
-      const reponse = await fetch(`${GITHUB_JSON_URL}?t=${Date.now()}`);
-      const catalogue = await reponse.json();
-
-      // 2. Récupérer la liste des apps déjà installées dans le navigateur
-      const appsInstallees = JSON.parse(localStorage.getItem("xstore_installees")) || [];
-
-      conteneur.innerHTML = catalogue.length === 0 ? "<p>Le store est vide pour le moment.</p>" : "";
-
-      // 3. Afficher chaque app dans le xStore
-      catalogue.forEach(app => {
-        const estInstallee = appsInstallees.includes(app.id);
-        const carte = document.createElement("div");
-        carte.className = "carte-app";
-
-        // Si l'app est déjà installée, on affiche "Ouvrir", sinon "Installer"
-        const boutonAction = estInstallee 
-          ? `<button onclick="ouvrirApp('${app.url}')">Ouvrir</button>`
-          : `<button onclick="installerApp('${app.id}')">Installer</button>`;
-
-        carte.innerHTML = `
-          <img src="${app.icone}" width="50" height="50" alt="${app.nom}">
-          <h4>${app.nom}</h4>
-          ${boutonAction}
-        `;
-        conteneur.appendChild(carte);
-      });
+/* localStorage sûr : dans modestOS l'accès peut être refusé -> repli en mémoire */
+var LS=(function(){try{var s=window.localStorage;s.setItem('__t','1');s.removeItem('__t');return s}catch(e){var m={};return{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
+</script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #1a1d24;
+      --surface2: #242830;
+      --border: #2e333d;
+      --text: #e8eaed;
+      --text-muted: #9aa0a6;
+      --accent: #00e5ff;
+      --accent-dark: #00b8d4;
+      --cyan-light: #80deea;
+      --cyan-dark: #00838f;
+      --success: #00c853;
+      --danger: #ff5252;
+      --radius: 16px;
+      --radius-sm: 10px;
     }
 
-    // Fonction d'installation (sauvegarde dans le navigateur et met à jour le store)
-    function installerApp(appId) {
-      let appsInstallees = JSON.parse(localStorage.getItem("xstore_installees")) || [];
-      if (!appsInstallees.includes(appId)) {
-        appsInstallees.push(appId);
-        localStorage.setItem("xstore_installees", JSON.stringify(appsInstallees));
-        chargerXStore(); // Rafraîchit l'affichage du xStore pour passer le bouton en "Ouvrir"
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding-bottom: 120px; /* space for floating search */
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #00e5ff, #2979ff);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #000;
+      box-shadow: 0 4px 12px rgba(0, 229, 255, 0.3);
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #00e5ff, #82b1ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .room-badge {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--accent);
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .room-badge.visible {
+      display: flex;
+    }
+
+    /* Top nav buttons (Accueil / Profil) */
+    .top-nav {
+      margin-left: auto;
+      display: flex;
+      gap: 6px;
+    }
+
+    .top-nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .top-nav-btn:hover,
+    .top-nav-btn.active {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+    }
+
+    .top-nav-btn .icon {
+      font-size: 16px;
+    }
+
+    /* ===== FLOATING SEARCH (bottom ~22%) ===== */
+    .search-wrapper {
+      position: fixed;
+      bottom: 22%;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      z-index: 150;
+      pointer-events: none;
+    }
+
+    .search-bar {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      background: rgba(26, 29, 36, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 0 14px;
+      height: 44px;
+      gap: 10px;
+      width: 80%;
+      max-width: 480px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .search-bar input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .search-bar input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-icon {
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+
+    /* ===== CATEGORIES ===== */
+    .categories {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      flex-shrink: 0;
+      padding: 7px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ===== APP GRID ===== */
+    .apps-container {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state .icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+
+    /* ===== APP CARD ===== */
+    .app-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .app-card:active {
+      transform: scale(0.97);
+    }
+
+    .card-banner {
+      height: 90px;
+      background: var(--surface2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-banner .placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a237e, #006064);
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,0.3);
+      font-size: 28px;
+    }
+
+    .card-icon-wrap {
+      position: absolute;
+      bottom: -28px;
+      left: 14px;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid var(--surface);
+      background: var(--surface2);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    .card-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 36px 14px 14px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-category {
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      height: 34px;
+    }
+
+    .card-footer {
+      padding: 0 14px 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 20px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex: 1;
+      text-align: center;
+    }
+
+    .btn-install {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .btn-install:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-open {
+      background: var(--surface2);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-maj {
+      background: transparent;
+      color: #ffab40;
+      border: 1px solid #ffab40;
+      flex: 0 0 auto;
+      padding: 8px 12px;
+    }
+
+    /* ===== MODALS ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      z-index: 300;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-overlay.visible {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 24px 24px 0 0;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 24px 20px 32px;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: none;
+      color: var(--text);
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="file"],
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .form-group textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .form-group input[type="file"] {
+      padding: 10px;
+    }
+
+    .preview-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .preview-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: var(--surface2);
+      border: 1px dashed var(--border);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-banner {
+      flex: 1;
+      height: 64px;
+      border-radius: 10px;
+      background: var(--surface2);
+      border: 1px dashed var(--border);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .preview-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #00e5ff, #2979ff);
+      color: #000;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* Profile options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--surface2);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .option-item:active {
+      background: var(--border);
+    }
+
+    .option-item .icon {
+      font-size: 22px;
+      width: 32px;
+      text-align: center;
+    }
+
+    .option-item .text {
+      flex: 1;
+    }
+
+    .option-item .title {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .option-item .sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Room code display */
+    .room-code-big {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      text-align: center;
+      color: var(--accent);
+      margin: 16px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Install progress */
+    .install-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 400;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .install-overlay.visible {
+      display: flex;
+    }
+
+    .install-box {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 28px 24px;
+      width: 90%;
+      max-width: 320px;
+      text-align: center;
+    }
+
+    .install-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      margin: 0 auto 16px;
+      overflow: hidden;
+      background: var(--surface2);
+    }
+
+    .install-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .install-name {
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .progress-container {
+      height: 12px;
+      background: var(--surface2);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .progress-wave {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(
+        90deg,
+        var(--cyan-dark) 0%,
+        var(--cyan-light) 25%,
+        var(--cyan-dark) 50%,
+        var(--cyan-light) 75%,
+        var(--cyan-dark) 100%
+      );
+      background-size: 200% 100%;
+      border-radius: 6px;
+      animation: wave 1.2s linear infinite;
+      transition: width 0.15s ease;
+    }
+
+    @keyframes wave {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .progress-text {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Detail modal */
+    .detail-banner {
+      height: 140px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      position: relative;
+      background: var(--surface2);
+    }
+
+    .detail-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid var(--surface);
+      position: absolute;
+      bottom: -20px;
+      left: 16px;
+      background: var(--surface2);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    }
+
+    .detail-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-info {
+      padding-top: 28px;
+      margin-bottom: 16px;
+    }
+
+    .detail-title {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .detail-cat {
+      color: var(--accent);
+      font-size: 13px;
+      margin: 4px 0 10px;
+    }
+
+    .detail-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .detail-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 28%;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--surface2);
+      color: var(--text);
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 14px;
+      z-index: 500;
+      opacity: 0;
+      transition: all 0.3s;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .toast.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Connection status */
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #666;
+    }
+
+    .status-dot.connected {
+      background: var(--success);
+      box-shadow: 0 0 6px var(--success);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+/* ===== LIQUID GLASS + RESIZE FIX ===== */
+:root{--bsafe:28px;--glass:rgba(255,255,255,.10);--glass-b:rgba(255,255,255,.28)}
+
+html,body{max-width:100%;overflow-x:hidden}
+body{background:radial-gradient(60% 40% at 10% 0%,rgba(0,229,255,.28),transparent 70%),radial-gradient(50% 40% at 100% 35%,rgba(124,77,255,.26),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(41,121,255,.25),transparent 70%),#0a0c10;background-attachment:fixed;padding-bottom:calc(var(--bsafe) + 190px)}
+.glass,header,.app-card,.cat-btn,.modal,.option-item,.close-btn{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.08);backdrop-filter:blur(22px) saturate(180%) brightness(1.08);border:1px solid var(--glass-b);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -1px 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.35)}
+header{padding:calc(max(env(safe-area-inset-top,0px),0px) + 58px) 16px 10px;border-radius:0 0 26px 26px;border-top:0}
+:root.embedded header{padding-top:58px}
+.cat-btn{color:var(--text);border-radius:20px;white-space:nowrap}
+.cat-btn.active{background:rgba(0,229,255,.35);color:#fff}
+.categories{padding-left:16px;padding-right:16px}
+.apps-container{min-width:0}
+.app-card{min-width:0;overflow:visible;border-radius:22px}
+.card-banner{overflow:visible;border-radius:22px 22px 0 0}
+.card-banner img,.card-banner .placeholder{border-radius:22px 22px 0 0}
+.card-icon-wrap{z-index:5;bottom:-28px;border-radius:16px;border:2px solid rgba(255,255,255,.55);box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.detail-banner{overflow:visible;margin-bottom:36px}
+.detail-banner img{border-radius:16px}
+.detail-icon{z-index:5;bottom:-34px;border:2px solid rgba(255,255,255,.55)}
+.detail-info{padding-top:8px}
+.modal-overlay{padding-bottom:var(--bsafe);background:rgba(0,0,0,.45)}
+.modal{max-height:calc(100dvh - var(--bsafe) - 70px);border-radius:28px 28px 0 0;background:rgba(30,34,44,.55);padding-bottom:28px}
+.install-overlay,.toast{margin-bottom:var(--bsafe)}
+/* Dock en bas : recherche + Accueil / Compte, au-dessus de la hitbox de navigation */
+.search-wrapper{display:none}
+.dock{position:fixed;left:0;right:0;bottom:calc(var(--bsafe) + 10px);z-index:200;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 14px;pointer-events:none}
+.dock>*{pointer-events:auto}
+.dock .search-bar{width:100%;max-width:480px;height:46px;border-radius:26px;padding:0 16px}
+.dock .search-bar input{min-width:0;color:#fff}
+.btn-uninstall{background:rgba(255,82,82,.2);color:#ff8a80;border:1px solid rgba(255,82,82,.35)}
+.dock-row{display:flex;gap:8px;width:100%;max-width:480px}
+.dock-btn{flex:1;height:44px;border-radius:24px;color:var(--text);font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;position:relative;z-index:201;touch-action:manipulation}
+.dock-btn.active{background:rgba(0,229,255,.32);color:#fff}
+.dock-btn:active{transform:scale(.96)}
+</style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div class="logo">
+        <div class="logo-icon">X</div>
+        <div class="logo-text">Xstore</div>
+      </div>
+      <div class="room-badge" id="roomBadge">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="roomCodeDisplay">----</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATEGORIES -->
+  <div class="categories" id="categories">
+    <button class="cat-btn active" data-cat="all">Tout</button>
+    <button class="cat-btn" data-cat="Application">Application</button>
+    <button class="cat-btn" data-cat="Réseau social">Réseau social</button>
+    <button class="cat-btn" data-cat="Jeu">Jeu</button>
+    <button class="cat-btn" data-cat="Outils">Outils</button>
+    <button class="cat-btn" data-cat="Personnalisation">Personnalisation</button>
+  </div>
+
+  <!-- APPS GRID -->
+  <div class="apps-container" id="appsGrid">
+    <div class="empty-state" id="emptyState">
+      <div class="icon"><i class="ci box"></i></div>
+      <p>Aucune application pour le moment.</p>
+      <p style="margin-top:8px;font-size:13px;">Ouvrez Compte puis « Créer une application ».</p>
+    </div>
+  </div>
+
+  <div class="dock">
+    <div class="search-bar glass"><span class="search-icon"><i class="ci search"></i></span>
+      <input type="text" id="searchInput" placeholder="Rechercher…" enterkeyhint="search" /></div>
+    <div class="dock-row">
+      <button type="button" class="dock-btn glass active" id="homeBtn"><span><i class="ci home"></i></span>Accueil</button>
+      <button type="button" class="dock-btn glass" id="profileBtn"><span><i class="ci user"></i></span>Compte</button>
+    </div>
+  </div>
+
+  <!-- PROFILE OPTIONS MODAL -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Profil & Salon</div>
+        <button class="close-btn" onclick="closeModal('profileModal')">×</button>
+      </div>
+      <div class="options-list">
+        <div class="option-item" onclick="openCreateRoom()">
+          <div class="icon"><i class="ci plus"></i></div>
+          <div class="text">
+            <div class="title">Créer un salon</div>
+            <div class="sub">Génère un code à 4 chiffres</div>
+          </div>
+        </div>
+        <div class="option-item" onclick="openJoinRoom()">
+          <div class="icon"><i class="ci link"></i></div>
+          <div class="text">
+            <div class="title">Rejoindre un salon</div>
+            <div class="sub">Entrez le code à 4 chiffres</div>
+          </div>
+        </div>
+        <div class="option-item" id="createAppOption" style="display:none" onclick="openCreateApp()">
+          <div class="icon"><i class="ci device"></i></div>
+          <div class="text">
+            <div class="title">Créer une application</div>
+            <div class="sub">Enregistrée sur ce téléphone, sans salon</div>
+          </div>
+        </div>
+        <div class="option-item" id="shareLocalOption" style="display:none" onclick="shareLocal()">
+          <div class="icon"><i class="ci send"></i></div>
+          <div class="text">
+            <div class="title">Partager mes applications</div>
+            <div class="sub">Envoyer ma bibliothèque locale dans le salon</div>
+          </div>
+        </div>
+        <div class="option-item" id="leaveRoomOption" style="display:none" onclick="leaveRoom()">
+          <div class="icon"><i class="ci exit"></i></div>
+          <div class="text">
+            <div class="title">Quitter le salon</div>
+            <div class="sub">Déconnexion du salon actuel</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATE ROOM MODAL -->
+  <div class="modal-overlay" id="createRoomModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Créer un salon</div>
+        <button class="close-btn" onclick="closeModal('createRoomModal')">×</button>
+      </div>
+      <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">
+        Un code à 4 chiffres sera généré. Partagez-le pour que d’autres puissent rejoindre.
+      </p>
+      <div class="room-code-big" id="generatedCode">----</div>
+      <button class="btn-primary" id="confirmCreateRoom">Créer le salon</button>
+      <button class="btn-secondary" onclick="closeModal('createRoomModal')">Annuler</button>
+    </div>
+  </div>
+
+  <!-- JOIN ROOM MODAL -->
+  <div class="modal-overlay" id="joinRoomModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Rejoindre un salon</div>
+        <button class="close-btn" onclick="closeModal('joinRoomModal')">×</button>
+      </div>
+      <div class="form-group">
+        <label>Code du salon (4 chiffres)</label>
+        <input type="text" id="joinCodeInput" maxlength="4" placeholder="1234" inputmode="numeric" pattern="[0-9]*" style="font-size:28px;text-align:center;letter-spacing:8px;font-weight:700;" />
+      </div>
+      <button class="btn-primary" id="confirmJoinRoom">Rejoindre</button>
+      <button class="btn-secondary" onclick="closeModal('joinRoomModal')">Annuler</button>
+    </div>
+  </div>
+
+  <!-- CREATE APP MODAL -->
+  <div class="modal-overlay" id="createAppModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Créer une application</div>
+        <button class="close-btn" onclick="closeModal('createAppModal')">×</button>
+      </div>
+      <div class="form-group">
+        <label>Nom de l’application *</label>
+        <input type="text" id="appName" placeholder="Mon super jeu" />
+      </div>
+      <div class="form-group">
+        <label>Catégorie *</label>
+        <select id="appCategory">
+          <option value="Application">Application</option>
+          <option value="Réseau social">Réseau social</option>
+          <option value="Jeu">Jeu</option>
+          <option value="Outils">Outils</option>
+          <option value="Personnalisation">Personnalisation</option></select><select id="appCustom" style="margin-top:8px"><option>Icônes</option><option>Widgets</option><option>Fonds d'écran</option><option>Dynamic Island</option><option>Démarrage</option></select><div style="font-size:12px;opacity:.7;margin-top:6px;line-height:1.4">Catégorie « Personnalisation » : choisissez le type ci-dessus. Pour des widgets, déclarez-les avec <script type="application/modest-widgets">[{"id":"mon","name":"Mon widget","w":2,"h":2}]</script> ; l’app lit <b>window.MODEST_WIDGET</b>. Les apps peuvent utiliser <b>parent.NXCUST</b> (fond, île, icônes, démarrage).</div>
+      </div>
+      <div class="form-group">
+        <label>Description *</label>
+        <textarea id="appDesc" placeholder="Expliquez ce que fait votre application..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Icône (carré recommandé) *</label>
+        <input type="file" id="appIcon" accept="image/*" />
+        <div class="preview-row">
+          <div class="preview-box" id="iconPreview">Icône</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Image de présentation (bannière)</label>
+        <input type="file" id="appBanner" accept="image/*" />
+        <div class="preview-row">
+          <div class="preview-banner" id="bannerPreview">Bannière</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Fichier HTML de l’application *</label>
+        <input type="file" id="appHtml" accept=".html,.htm,text/html" />
+      </div>
+      <button class="btn-primary" id="confirmCreateApp">Créer l’application</button>
+    </div>
+  </div>
+
+  <!-- UPDATE APP MODAL -->
+  <div class="modal-overlay" id="updateAppModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Mettre à jour</div>
+        <button class="close-btn" onclick="closeModal('updateAppModal')">×</button>
+      </div>
+      <div class="form-group">
+        <label>Nouveau fichier HTML *</label>
+        <input type="file" id="updateHtml" accept=".html,.htm,text/html" />
+      </div>
+      <div class="form-group">
+        <label>Description de la mise à jour *</label>
+        <textarea id="updateDesc" placeholder="Ce qui change dans cette version..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Nouvelle icône (optionnel)</label>
+        <input type="file" id="updateIcon" accept="image/*" />
+        <div class="preview-row">
+          <div class="preview-box" id="updateIconPreview">Icône</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Nouvelle bannière (optionnel)</label>
+        <input type="file" id="updateBanner" accept="image/*" />
+        <div class="preview-row">
+          <div class="preview-banner" id="updateBannerPreview">Bannière</div>
+        </div>
+      </div>
+      <button class="btn-primary" id="confirmUpdateApp">Enregistrer la mise à jour</button>
+    </div>
+  </div>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Détails</div>
+        <button class="close-btn" onclick="closeModal('detailModal')">×</button>
+      </div>
+      <div class="detail-banner" id="detailBanner">
+        <div class="detail-icon" id="detailIcon"></div>
+      </div>
+      <div class="detail-info">
+        <div class="detail-title" id="detailTitle"></div>
+        <div class="detail-cat" id="detailCat"></div>
+        <div class="detail-desc" id="detailDesc"></div>
+      </div>
+      <div class="detail-actions" id="detailActions"></div>
+    </div>
+  </div>
+
+  <!-- INSTALL OVERLAY -->
+  <div class="install-overlay" id="installOverlay">
+    <div class="install-box">
+      <div class="install-icon" id="installIcon"></div>
+      <div class="install-name" id="installName">Installation...</div>
+      <div class="progress-container">
+        <div class="progress-wave" id="progressWave"></div>
+      </div>
+      <div class="progress-text" id="progressText">0%</div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ==================== STATE ====================
+    const GITHUB_APPS_URL = 'https://raw.githubusercontent.com/TON_USER/TON_REPO/main/apps.json';
+    let peer = null;
+    let connections = []; // host side
+    let isHost = false;
+    let currentRoom = null;
+    let myPeerId = null;
+    const BUILTIN = (function(){try{return window.parent.__XSTORE_CATALOG()||[]}catch(e){return []}})();
+    let githubApps = [];
+    function findApp(id){
+      return apps.find(a=>a.id===id) || githubApps.find(a=>a.id===id) || BUILTIN.find(a=>a.id===id);
+    }
+    let apps = []; // shared apps list
+    let installed = {}; // { appId: true }
+    let currentCategory = 'all';
+    let searchQuery = '';
+    let pendingUpdateAppId = null;
+    let myCreatorId = LS.getItem('xstore_creator_id') || ('user_' + Math.random().toString(36).slice(2, 10));
+    LS.setItem('xstore_creator_id', myCreatorId);
+    const sk = () => currentRoom || 'local'; /* bibliothèque locale du téléphone tant qu'aucun salon n'est rejoint */
+
+    // ==================== GITHUB APPS ====================
+    async function loadGithubApps() {
+      if (!GITHUB_APPS_URL || GITHUB_APPS_URL.includes('TON_USER')) return;
+      try {
+        const res = await fetch(GITHUB_APPS_URL + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.apps || []);
+
+        githubApps = await Promise.all(list.map(async (raw, idx) => {
+          let htmlContent = raw.html || '';
+          if (typeof htmlContent === 'string' && /^https?:\/\//i.test(htmlContent.trim())) {
+            try {
+              const hRes = await fetch(htmlContent.trim());
+              if (hRes.ok) htmlContent = await hRes.text();
+            } catch (_) {}
+          }
+          return {
+            id: raw.id || ('gh_' + idx + '_' + (raw.name || 'app').toLowerCase().replace(/\W+/g, '_')),
+            name: raw.name || 'Sans nom',
+            category: raw.category === 'Widget' ? 'Personnalisation' : (raw.category || 'Application'),
+            custom: raw.category === 'Widget' ? (raw.custom || 'Widgets') : (raw.custom || ''),
+            description: raw.description || '',
+            icon: raw.icon || '',
+            banner: raw.banner || '',
+            html: htmlContent,
+            version: raw.version || 1,
+            source: 'github'
+          };
+        }));
+
+        renderApps();
+        if (EMB) pushInstalled();
+      } catch (err) {
+        console.warn('Erreur chargement apps.json GitHub :', err);
       }
     }
 
-    // Fonction pour lancer l'app/jeu
-    function ouvrirApp(url) {
-      window.location.href = url; // Ouvre le jeu (ou utilise window.open(url) pour un nouvel onglet)
+    // ==================== UTILS ====================
+    function toast(msg, duration = 2500) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('visible');
+      setTimeout(() => t.classList.remove('visible'), duration);
     }
 
-    // Démarrage automatique
-    chargerXStore();
-  </script>
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('visible');
+    }
 
+    function openModal(id) {
+      document.getElementById(id).classList.add('visible');
+    }
+
+    function generateRoomCode() {
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    function fileToDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function fileToText(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsText(file);
+      });
+    }
+
+    function resizeImage(dataUrl, maxSize = 256) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const size = Math.min(img.width, img.height, maxSize);
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const sx = (img.width - Math.min(img.width, img.height)) / 2;
+          const sy = (img.height - Math.min(img.width, img.height)) / 2;
+          const s = Math.min(img.width, img.height);
+          ctx.drawImage(img, sx, sy, s, s, 0, 0, size, size);
+          resolve(canvas.toDataURL('image/jpeg', 0.85));
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    // ==================== PEER / ROOM ====================
+    function setupHost(code) {
+      return new Promise((resolve, reject) => {
+        peer = new Peer('xstore-' + code, {
+          debug: 1,
+          config: {
+            iceServers: [
+              { urls: 'stun:stun.l.google.com:19302' },
+              { urls: 'stun:stun1.l.google.com:19302' }
+            ]
+          }
+        });
+
+        peer.on('open', (id) => {
+          myPeerId = id;
+          isHost = true;
+          currentRoom = code;
+          connections = [];
+          loadRoomData();
+          updateUIRoom();
+          saveSession();
+          toast('Salon créé : ' + code);
+          resolve();
+        });
+
+        peer.on('connection', (conn) => {
+          conn.on('open', () => {
+            connections.push(conn);
+            conn.send({ type: 'sync', apps });
+            toast('Un appareil a rejoint le salon');
+          });
+          conn.on('data', (data) => handleIncoming(data, conn));
+          conn.on('close', () => {
+            connections = connections.filter(c => c !== conn);
+          });
+        });
+
+        peer.on('error', (err) => {
+          console.error(err);
+          if (err.type === 'unavailable-id') {
+            toast('Ce code est déjà pris, réessayez');
+            reject(err);
+          } else {
+            toast('Erreur PeerJS : ' + err.type);
+            reject(err);
+          }
+        });
+      });
+    }
+
+    function setupClient(code) {
+      return new Promise((resolve, reject) => {
+        peer = new Peer({
+          debug: 1,
+          config: {
+            iceServers: [
+              { urls: 'stun:stun.l.google.com:19302' },
+              { urls: 'stun:stun1.l.google.com:19302' }
+            ]
+          }
+        });
+
+        peer.on('open', () => {
+          const conn = peer.connect('xstore-' + code, { reliable: true });
+          conn.on('open', () => {
+            isHost = false;
+            currentRoom = code;
+            connections = [conn];
+            myPeerId = peer.id;
+            loadInstalled();
+            updateUIRoom();
+            saveSession();
+            toast('Connecté au salon ' + code);
+            resolve();
+          });
+          conn.on('data', (data) => handleIncoming(data, conn));
+          conn.on('close', () => {
+            toast('Déconnecté du salon');
+            leaveRoom(true);
+            setTimeout(restoreSession, 3000);
+          });
+          conn.on('error', (err) => {
+            toast('Impossible de rejoindre ce salon');
+            reject(err);
+          });
+        });
+
+        peer.on('error', (err) => {
+          toast('Erreur de connexion');
+          reject(err);
+        });
+      });
+    }
+
+    function handleIncoming(data, conn) {
+      if (data.type === 'sync') {
+        apps = data.apps || [];
+        renderApps();
+        saveRoomData();
+      } else if (data.type === 'addApp') {
+        if (apps.some(a => a.id === data.app.id)) return;
+        apps.push(data.app);
+        renderApps();
+        saveRoomData();
+        if (isHost) broadcast({ type: 'sync', apps });
+      } else if (data.type === 'updateApp') {
+        const idx = apps.findIndex(a => a.id === data.app.id);
+        if (idx !== -1) {
+          apps[idx] = data.app;
+          renderApps();
+          saveRoomData();
+          if (installed[data.app.id]) {
+            LS.setItem('xstore_need_update_' + sk() + '_' + data.app.id, '1');
+          }
+        }
+        if (isHost) broadcast({ type: 'sync', apps });
+      }
+    }
+
+    function localList() {
+      try { return (JSON.parse(LS.getItem('xstore_room_local') || '{}').apps) || []; } catch (e) { return []; }
+    }
+    function localCopy(app) {
+      if (!currentRoom) return;
+      try {
+        const d = JSON.parse(LS.getItem('xstore_room_local') || '{}'); d.apps = d.apps || [];
+        const i = d.apps.findIndex(a => a.id === app.id);
+        if (i < 0) d.apps.push(app); else d.apps[i] = app;
+        LS.setItem('xstore_room_local', JSON.stringify(d));
+      } catch (e) {}
+    }
+    function shareLocal() {
+      closeModal('profileModal');
+      if (!currentRoom) return;
+      const mine = localList().filter(a => !apps.some(b => b.id === a.id));
+      if (!mine.length) return toast('Rien de nouveau à partager');
+      mine.forEach(a => {
+        apps.push(a);
+        if (!isHost && connections[0]) connections[0].send({ type: 'addApp', app: a });
+      });
+      saveRoomData(); renderApps();
+      if (isHost) broadcast({ type: 'sync', apps });
+      toast(mine.length + ' application(s) partagée(s)');
+    }
+
+    function broadcast(msg) {
+      connections.forEach(c => {
+        if (c.open) c.send(msg);
+      });
+    }
+
+    function saveRoomData() {
+      try {
+        LS.setItem('xstore_room_' + sk(), JSON.stringify({
+          apps,
+          hostId: isHost ? myPeerId : null
+        }));
+      } catch (e) {
+        console.warn('Storage full or error', e);
+      }
+    }
+
+    function loadRoomData() {
+      apps = [];
+      try {
+        const raw = LS.getItem('xstore_room_' + sk());
+        if (raw) {
+          const data = JSON.parse(raw);
+          apps = data.apps || [];
+        }
+      } catch (e) {}
+      loadInstalled();
+      renderApps();
+    }
+
+    function loadInstalled() {
+      try {
+        const raw = LS.getItem('xstore_installed_' + sk());
+        installed = raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        installed = {};
+      }
+    }
+
+    function saveInstalled() {
+      LS.setItem('xstore_installed_' + sk(), JSON.stringify(installed));
+    }
+
+    function updateUIRoom() {
+      const badge = document.getElementById('roomBadge');
+      const codeEl = document.getElementById('roomCodeDisplay');
+      const dot = document.getElementById('statusDot');
+      const createOpt = document.getElementById('createAppOption');
+      const leaveOpt = document.getElementById('leaveRoomOption');
+      const shareOpt = document.getElementById('shareLocalOption');
+      createOpt.style.display = 'flex';
+      if (currentRoom) {
+        badge.classList.add('visible');
+        codeEl.textContent = currentRoom;
+        dot.classList.add('connected');
+        leaveOpt.style.display = 'flex';
+        shareOpt.style.display = 'flex';
+      } else {
+        badge.classList.remove('visible');
+        leaveOpt.style.display = 'none';
+        shareOpt.style.display = 'none';
+      }
+    }
+
+    function leaveRoom(silent = false) {
+      if (!silent) clearSession();
+      if (peer) {
+        peer.destroy();
+        peer = null;
+      }
+      connections = [];
+      isHost = false;
+      currentRoom = null;
+      loadRoomData();
+      updateUIRoom();
+      if (!silent) toast('Vous avez quitté le salon');
+      closeModal('profileModal');
+    }
+
+    // ==================== RENDER ====================
+    function renderApps() {
+      const grid = document.getElementById('appsGrid');
+      apps.forEach(a=>{if(a.category==='Widget'){a.category='Personnalisation';a.custom=a.custom||'Widgets'}});
+      let filtered = apps
+        .concat(githubApps.filter(g => !apps.some(a => a.id === g.id)))
+        .concat(BUILTIN.filter(b => !apps.some(a => a.id === b.id) && !githubApps.some(g => g.id === b.id)));
+
+      if (currentCategory !== 'all') {
+        filtered = filtered.filter(a => a.category === currentCategory);
+      }
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        filtered = filtered.filter(a =>
+          a.name.toLowerCase().includes(q) ||
+          (a.description || '').toLowerCase().includes(q)
+        );
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div class="icon"><i class="ci box"></i></div>
+            <p>${currentRoom ? 'Aucune application dans ce salon.' : 'Aucune application pour le moment.'}</p>
+            <p style="margin-top:8px;font-size:13px;">${currentRoom ? 'Créez la première !' : 'Ouvrez Compte puis « Créer une application ».'}</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(app => {
+        const isInstalled = !!installed[app.id];
+        const isCreator = app.creatorId === myCreatorId;
+        return `
+          <div class="app-card" data-id="${app.id}">
+            <div class="card-banner">
+              ${app.banner ? `<img src="${app.banner}" alt="">` : `<div class="placeholder"><i class="ci device"></i></div>`}
+              <div class="card-icon-wrap">
+                ${app.icon ? `<img src="${app.icon}" alt="">` : ''}
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${escapeHtml(app.name)}</div>
+              <div class="card-category">${escapeHtml(app.category)}${app.custom?' · '+escapeHtml(app.custom):''}</div>
+              <div class="card-desc">${escapeHtml(app.description || '')}</div>
+            </div>
+            <div class="card-footer">
+              ${isInstalled
+                ? `<button class="btn btn-open" data-action="open" data-id="${app.id}">Ouvrir</button><button class="btn btn-uninstall" data-action="uninstall" data-id="${app.id}">Désinstaller</button>`
+                : `<button class="btn btn-install" data-action="install" data-id="${app.id}">Installer</button>`
+              }
+              ${isCreator ? `<button class="btn btn-maj" data-action="maj" data-id="${app.id}">MAJ</button>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+
+      grid.querySelectorAll('.app-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          const action = e.target.dataset.action;
+          const id = e.target.dataset.id || card.dataset.id;
+          if (action === 'install') {
+            e.stopPropagation();
+            installApp(id);
+          } else if (action === 'open') {
+            e.stopPropagation();
+            openApp(id);
+          } else if (action === 'uninstall') {
+            e.stopPropagation();
+            uninstallApp(id);
+          } else if (action === 'maj') {
+            e.stopPropagation();
+            openUpdateApp(id);
+          } else {
+            showDetail(id);
+          }
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+    }
+
+    // ==================== ACTIONS ====================
+    function showDetail(id) {
+      const app = findApp(id);
+      if (!app) return;
+
+      const bannerEl = document.getElementById('detailBanner');
+      bannerEl.innerHTML = '';
+      if (app.banner) {
+        const img = document.createElement('img');
+        img.src = app.banner;
+        bannerEl.appendChild(img);
+      }
+      const iconWrap = document.createElement('div');
+      iconWrap.className = 'detail-icon';
+      if (app.icon) {
+        const img = document.createElement('img');
+        img.src = app.icon;
+        iconWrap.appendChild(img);
+      }
+      bannerEl.appendChild(iconWrap);
+
+      document.getElementById('detailTitle').textContent = app.name;
+      document.getElementById('detailCat').textContent = app.category;
+      document.getElementById('detailDesc').textContent = app.description || '';
+
+      const actions = document.getElementById('detailActions');
+      const isInstalled = !!installed[app.id];
+      const isCreator = app.creatorId === myCreatorId;
+
+      let html = '';
+      if (isInstalled) {
+        html += `<button class="btn btn-open" style="flex:1" onclick="openApp('${app.id}');closeModal('detailModal')">Ouvrir</button><button class="btn btn-uninstall" onclick="uninstallApp('${app.id}');closeModal('detailModal')">Désinstaller</button>`;
+      } else {
+        html += `<button class="btn btn-install" style="flex:1" onclick="installApp('${app.id}');closeModal('detailModal')">Installer</button>`;
+      }
+      if (isCreator) {
+        html += `<button class="btn btn-maj" onclick="openUpdateApp('${app.id}');closeModal('detailModal')">MAJ</button>`;
+      }
+      actions.innerHTML = html;
+      openModal('detailModal');
+    }
+
+    function installApp(id) {
+      const app = findApp(id);
+      if (!app) return;
+
+      const overlay = document.getElementById('installOverlay');
+      const wave = document.getElementById('progressWave');
+      const text = document.getElementById('progressText');
+      const nameEl = document.getElementById('installName');
+      const iconEl = document.getElementById('installIcon');
+
+      nameEl.textContent = 'Installation de ' + app.name;
+      iconEl.innerHTML = app.icon ? `<img src="${app.icon}">` : '';
+      wave.style.width = '0%';
+      text.textContent = '0%';
+      overlay.classList.add('visible');
+
+      let progress = 0;
+      const duration = 1800 + Math.random() * 1200;
+      const start = performance.now();
+
+      function tick(now) {
+        const elapsed = now - start;
+        progress = Math.min(100, (elapsed / duration) * 100);
+        const eased = 1 - Math.pow(1 - progress / 100, 2);
+        const pct = Math.round(eased * 100);
+        wave.style.width = pct + '%';
+        text.textContent = pct + '%';
+        if (pct < 100) {
+          requestAnimationFrame(tick);
+        } else {
+          setTimeout(() => {
+            installed[id] = true;
+            saveInstalled();
+            LS.removeItem('xstore_need_update_' + sk() + '_' + id);
+            overlay.classList.remove('visible');
+            renderApps();
+            if (EMB) pushInstalled();
+            toast(app.name + ' installée !');
+          }, 300);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function openApp(id) {
+      const app = findApp(id);
+      if (!app || !app.html) {
+        toast('Fichier HTML manquant');
+        return;
+      }
+      const needUpdate = localStorage.getItem('xstore_need_update_' + sk() + '_' + id);
+      if (needUpdate) {
+        if (confirm('Une mise à jour est disponible. Voulez-vous l\'installer maintenant ?')) {
+          localStorage.removeItem('xstore_need_update_' + sk() + '_' + id);
+          toast('Mise à jour appliquée');
+        }
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: 'modest-open-app',
+          id: app.id,
+          name: app.name,
+          html: app.html,
+          icon: app.icon || ''
+        }, '*');
+        return;
+      }
+      const blob = new Blob([app.html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const w = window.open(url, '_blank');
+      if (!w) {
+        const a = document.createElement('a');
+        a.href = url; a.target = '_blank'; a.click();
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+
+    // ==================== CREATE / JOIN ROOM ====================
+    document.getElementById('profileBtn').addEventListener('click', () => {
+      document.getElementById('homeBtn').classList.remove('active');
+      document.getElementById('profileBtn').classList.add('active');
+      openModal('profileModal');
+      setTimeout(()=>document.getElementById('profileBtn').classList.remove('active'),400);
+      document.getElementById('homeBtn').classList.add('active');
+    });
+
+    document.getElementById('homeBtn').addEventListener('click', () => {
+      document.getElementById('profileBtn').classList.remove('active');
+      document.getElementById('homeBtn').classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+
+    function openCreateRoom() {
+      closeModal('profileModal');
+      const code = generateRoomCode();
+      document.getElementById('generatedCode').textContent = code;
+      openModal('createRoomModal');
+      document.getElementById('confirmCreateRoom').onclick = async () => {
+        document.getElementById('confirmCreateRoom').disabled = true;
+        try {
+          await setupHost(code);
+          closeModal('createRoomModal');
+        } catch (e) {}
+        document.getElementById('confirmCreateRoom').disabled = false;
+      };
+    }
+
+    function openJoinRoom() {
+      closeModal('profileModal');
+      document.getElementById('joinCodeInput').value = '';
+      openModal('joinRoomModal');
+      document.getElementById('confirmJoinRoom').onclick = async () => {
+        const code = document.getElementById('joinCodeInput').value.trim();
+        if (!/^\d{4}$/.test(code)) {
+          toast('Code invalide (4 chiffres)');
+          return;
+        }
+        document.getElementById('confirmJoinRoom').disabled = true;
+        try {
+          await setupClient(code);
+          closeModal('joinRoomModal');
+        } catch (e) {}
+        document.getElementById('confirmJoinRoom').disabled = false;
+      };
+    }
+
+    // ==================== CREATE APP ====================
+    function openCreateApp() {
+      closeModal('profileModal');
+      document.getElementById('appName').value = '';
+      document.getElementById('appDesc').value = '';
+      document.getElementById('appCategory').value = 'Application';
+      document.getElementById('appIcon').value = '';
+      document.getElementById('appBanner').value = '';
+      document.getElementById('appHtml').value = '';
+      document.getElementById('iconPreview').innerHTML = 'Icône';
+      document.getElementById('bannerPreview').innerHTML = 'Bannière';
+      openModal('createAppModal');
+    }
+
+    document.getElementById('appIcon').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      let data = await fileToDataURL(file);
+      data = await resizeImage(data, 256);
+      document.getElementById('iconPreview').innerHTML = `<img src="${data}">`;
+      document.getElementById('iconPreview').dataset.data = data;
+    });
+
+    document.getElementById('appBanner').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const data = await fileToDataURL(file);
+      document.getElementById('bannerPreview').innerHTML = `<img src="${data}">`;
+      document.getElementById('bannerPreview').dataset.data = data;
+    });
+
+    document.getElementById('confirmCreateApp').addEventListener('click', async () => {
+      const name = document.getElementById('appName').value.trim();
+      const desc = document.getElementById('appDesc').value.trim();
+      const category = document.getElementById('appCategory').value;
+      const iconData = document.getElementById('iconPreview').dataset.data;
+      const bannerData = document.getElementById('bannerPreview').dataset.data || null;
+      const htmlFile = document.getElementById('appHtml').files[0];
+
+      if (!name || !desc || !iconData || !htmlFile) {
+        toast('Remplissez tous les champs obligatoires');
+        return;
+      }
+
+      const btn = document.getElementById('confirmCreateApp');
+      btn.disabled = true;
+      btn.textContent = 'Création...';
+
+      try {
+        const htmlContent = await fileToText(htmlFile);
+        const app = {
+          id: 'app_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          name,
+          description: desc,
+          category,
+          custom: category==='Personnalisation'?document.getElementById('appCustom').value:'',
+          icon: iconData,
+          banner: bannerData,
+          html: htmlContent,
+          creatorId: myCreatorId,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          version: 1
+        };
+
+        apps.push(app);
+        saveRoomData();
+        localCopy(app);
+        renderApps();
+
+        if (isHost) {
+          broadcast({ type: 'sync', apps });
+        } else if (connections[0]) {
+          connections[0].send({ type: 'addApp', app });
+        }
+
+        closeModal('createAppModal');
+        toast('Application publiée !');
+      } catch (e) {
+        console.error(e);
+        toast('Erreur lors de la création');
+      }
+      btn.disabled = false;
+      btn.textContent = 'Créer l’application';
+    });
+
+    // ==================== UPDATE APP ====================
+    function openUpdateApp(id) {
+      pendingUpdateAppId = id;
+      document.getElementById('updateHtml').value = '';
+      document.getElementById('updateDesc').value = '';
+      document.getElementById('updateIcon').value = '';
+      document.getElementById('updateBanner').value = '';
+      document.getElementById('updateIconPreview').innerHTML = 'Icône';
+      document.getElementById('updateBannerPreview').innerHTML = 'Bannière';
+      delete document.getElementById('updateIconPreview').dataset.data;
+      delete document.getElementById('updateBannerPreview').dataset.data;
+      openModal('updateAppModal');
+    }
+
+    document.getElementById('updateIcon').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      let data = await fileToDataURL(file);
+      data = await resizeImage(data, 256);
+      document.getElementById('updateIconPreview').innerHTML = `<img src="${data}">`;
+      document.getElementById('updateIconPreview').dataset.data = data;
+    });
+
+    document.getElementById('updateBanner').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const data = await fileToDataURL(file);
+      document.getElementById('updateBannerPreview').innerHTML = `<img src="${data}">`;
+      document.getElementById('updateBannerPreview').dataset.data = data;
+    });
+
+    document.getElementById('confirmUpdateApp').addEventListener('click', async () => {
+      const app = apps.find(a => a.id === pendingUpdateAppId);
+      if (!app) return;
+
+      const htmlFile = document.getElementById('updateHtml').files[0];
+      const updateDesc = document.getElementById('updateDesc').value.trim();
+      const newIcon = document.getElementById('updateIconPreview').dataset.data;
+      const newBanner = document.getElementById('updateBannerPreview').dataset.data;
+
+      if (!htmlFile || !updateDesc) {
+        toast('Fichier HTML et description de MAJ obligatoires');
+        return;
+      }
+
+      const btn = document.getElementById('confirmUpdateApp');
+      btn.disabled = true;
+      btn.textContent = 'Enregistrement...';
+
+      try {
+        const htmlContent = await fileToText(htmlFile);
+        app.html = htmlContent;
+        app.description = updateDesc;
+        app.updatedAt = Date.now();
+        app.version = (app.version || 1) + 1;
+        if (newIcon) app.icon = newIcon;
+        if (newBanner) app.banner = newBanner;
+
+        saveRoomData();
+        localCopy(app);
+        renderApps();
+
+        if (isHost) {
+          broadcast({ type: 'sync', apps });
+        } else if (connections[0]) {
+          connections[0].send({ type: 'updateApp', app });
+        }
+
+        LS.setItem('xstore_need_update_' + sk() + '_' + app.id, '1');
+
+        closeModal('updateAppModal');
+        toast('Mise à jour publiée (v' + app.version + ')');
+      } catch (e) {
+        console.error(e);
+        toast('Erreur lors de la mise à jour');
+      }
+      btn.disabled = false;
+      btn.textContent = 'Enregistrer la mise à jour';
+    });
+
+    // ==================== CATEGORIES & SEARCH ====================
+    document.getElementById('categories').addEventListener('click', (e) => {
+      if (e.target.classList.contains('cat-btn')) {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        currentCategory = e.target.dataset.cat;
+        renderApps();
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      renderApps();
+    });
+
+    // ==================== INIT ====================
+    loadRoomData();
+    updateUIRoom();
+    loadGithubApps();
+
+    /* ===== Session salon (reste connecté) ===== */
+    function saveSession(){ try{ LS.setItem('xstore_session', JSON.stringify({code: currentRoom, host: isHost})); }catch(e){} }
+    function clearSession(){ try{ LS.removeItem('xstore_session'); }catch(e){} }
+    async function restoreSession(){
+      let s=null; try{ s=JSON.parse(LS.getItem('xstore_session')||'null'); }catch(e){}
+      if(!s||!s.code||(peer&¤tRoom===s.code&&peer.open)) return;
+      currentRoom=s.code; isHost=!!s.host; loadRoomData(); updateUIRoom();
+      for(let i=0;i<4;i++){
+        try{ if(s.host) await setupHost(s.code); else await setupClient(s.code); return; }
+        catch(e){ if(peer){ try{peer.destroy()}catch(_){} peer=null; } await new Promise(r=>setTimeout(r,2500)); }
+      }
+      toast('Salon '+s.code+' enregistré (reconnexion impossible pour le moment)');
+    }
+    /* ===== Liaison avec l'écran d'accueil de modestOS ===== */
+    const EMB = window.self !== window.top; const _posted = {};
+    function modestId(id){ return 'x_' + sk() + '_' + id; }
+    function pushInstalled(){
+      if(!EMB) return;
+      apps.concat(githubApps).concat(BUILTIN).forEach(a=>{
+        if(!installed[a.id]||!a.html) return;
+        const sig=a.html.length+'|'+(a.icon||'').length+'|'+a.name+'|'+a.category;
+        if(_posted[a.id]===sig) return; _posted[a.id]=sig;
+        window.parent.postMessage({type:'modest-install-app',app:{id:modestId(a.id),name:a.name,icon:a.icon||'',category:a.category,html:a.html}},'*');
+      });
+    }
+    function uninstallApp(id){
+      delete installed[id]; saveInstalled(); delete _posted[id];
+      if(EMB) window.parent.postMessage({type:'modest-uninstall-app',id:modestId(id)},'*');
+      renderApps(); toast('Application désinstallée');
+    }
+    window.addEventListener('message',function(e){
+      const d=e.data; if(!d||d.type!=='modest-hello-reply') return;
+      (d.removed||[]).forEach(rid=>{ Object.keys(installed).forEach(k=>{ if(modestId(k)===rid) delete installed[k]; }); });
+      saveInstalled(); renderApps();
+    });
+    if(EMB){ window.parent.postMessage({type:'modest-hello'},'*'); setInterval(pushInstalled,2500); }
+    restoreSession();
+
+    // Close modals on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.classList.remove('visible');
+      });
+    });
+  if(window.self!==window.top)document.documentElement.classList.add('embedded');
+  </script>
 </body>
 </html>
+```[cite: 1]
